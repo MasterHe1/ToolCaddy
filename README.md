@@ -29,10 +29,10 @@ ToolCaddy 是一个 **Windows 桌面快捷启动器（桌面启动面板）**：
 
 ## 下载
 
-仓库 `dist/` 目录提供已打包的便携版：
-
-- `dist/ToolCaddy-1.0.0-portable.zip` —— 解压后双击 `ToolCaddy.exe` 即可
-- `dist/SHA256.txt` —— 发行包 SHA-256 校验值
+- 推荐到 **[Releases](https://github.com/MasterHe1/ToolCaddy/releases/latest)** 下载：`ToolCaddy-1.0.0-portable.zip`（附 `SHA256.txt`）
+- 仓库 `dist/` 目录也保留了同一份便携版：
+  - `dist/ToolCaddy-1.0.0-portable.zip` —— 解压后双击 `ToolCaddy.exe` 即可
+  - `dist/SHA256.txt` —— 发行包 SHA-256 校验值
 
 首次运行 SmartScreen 可能提示「Windows 已保护你的电脑」（未购买代码签名证书），点「更多信息 → 仍要运行」即可。
 
