@@ -1,0 +1,27 @@
+# 构建 / 打包中间产物
+bin/
+obj/
+tools/
+dist/obf/
+dist/pack/
+dist/icon_cache/
+dist/ToolCaddy.exe
+
+# 本机私人的运行配置与状态（含本机绝对路径，绝不提交）
+dist/ToolCaddy.toml
+dist/ToolCaddy.json
+*.bak
+*.bak-*
+
+# 发行包（保留在仓库根目录白名单中）
+dist/*
+!dist/ToolCaddy-1.0.0-portable.zip
+!dist/SHA256.txt
+
+# IDE / 系统
+.vs/
+*.user
+*.suo
+*.swp
+Thumbs.db
+desktop.ini

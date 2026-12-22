@@ -1,0 +1,104 @@
+# ══════════════════════════════════════════════════════════════════════════
+#  ToolCaddy —— 默认配置文件（TOML 格式）
+#
+#  · 这是程序首次运行时自动释放的「出厂配置」：只带 3 个示例按钮，
+#    直接改成你自己的就行。删掉本文件、重新启动也会再生成一份。
+#  · 用记事本 / VS Code / Notepad++ 编辑即可，保存后重启程序生效。
+#  · ★ 改之前请先关掉程序：程序退出时会写回按钮与窗口位置。
+#  · 字符串用单引号 '...' 包起来，Windows 路径里的反斜杠不用转义。
+# ══════════════════════════════════════════════════════════════════════════
+
+# ════════ 分类栏的显示顺序 ════════
+# 填分类名数组，如 ['Dims工具', '软件']；留空 [] = 按按钮出现顺序。
+# 「全部」是唯一的固定分类（恒排第一位），不用写在这里。
+category_order = ['示例']
+# ════════ 用户新建、但还没有按钮的分类 ════════
+extra_categories = []
+# 启动时是否展开「操作日志」
+log_visible = false
+# 关闭主窗口时是否最小化到系统托盘：true（默认）= 收进托盘；false = 直接退出
+close_to_tray = true
+# 全局热键：在任意程序上方呼出 / 隐藏本窗口，如 'ctrl+shift+p'（须带修饰键）
+hotkey = 'ctrl+shift+p'
+# 桌面悬浮球：true（默认）= 显示；false = 关闭（也可在托盘右键菜单里开关）
+ball_enabled = true
+# 悬浮球「多久没操作就自动收起」的秒数（0.5 ~ 60，可带一位小数；设置 → 通用 可改）
+ball_timeout = 3.0
+# 文件选择框：'native' = Windows 原生（默认）/ 'qt' = 旧自绘版（备用）
+file_dialog = 'native'
+# 主窗口尺寸：手动拖边框调过的「宽x高」（如 '520x398'）。
+window_size = '641x399'
+
+# ════════ 每个分类用哪种布局 ════════
+# grid = 图标网格（列数在「列数」里调）/ list = 列表（默认 1 列单列纵向堆叠）
+# 「全部」也在这里设。
+[category_layout]
+
+[category_layout.'全部']
+mode = 'grid'
+cols = 5
+
+[category_layout.'示例']
+mode = 'grid'
+cols = 5
+
+# ════════ 按钮 ════════
+# 一个按钮一段 [[custom_buttons]]；段的前后顺序 = 界面上的排列顺序。
+# 想加一个按钮：把下面某一段整段复制一份，改掉里面的值即可。
+#
+# 字段（留空的行可以直接删掉）：
+#   text        按钮名称（显示在按钮上的字；必填，建议 1~3 个字）
+#   title       长名字；网格布局鼠标悬停时显示，列表布局显示在色块右边
+#   path        要打开的目标（必填）：exe / bat / py / 任意文件 / 网址
+#   args        传给目标的命令行参数
+#   category    所属分类，如 '示例'
+#   opener      用哪个程序打开 path；留空 = 用系统默认关联的程序
+#   opener_args 传给 opener 的参数
+#   admin       管理员权限：true = 以管理员身份启动（会弹 UAC 确认框）
+#   readonly    副本：true = 点击按钮时先复制一份到 %TEMP%，再打开那份只读副本
+#               （副本带只读属性，改不动也存不回原文件；原文件含属性、内容完全不碰）
+#               字段名沿用 readonly，老配置不用改
+#   pos         手工摆放的格子 [行, 列]，从 0 开始；[] = 自动排列
+#   style       单按钮配色（可整段删掉）；bg1/bg2 = 渐变两端，fg = 文字色
+[[custom_buttons]]
+text = '记事本'
+title = 'Windows 记事本'
+path = 'notepad.exe'
+args = ''
+category = '示例'
+opener = ''
+opener_args = ''
+pos = []
+
+[[custom_buttons]]
+text = '计算器'
+title = 'Windows 计算器'
+path = 'calc.exe'
+args = ''
+category = '示例'
+opener = ''
+opener_args = ''
+pos = []
+
+# 商店版应用（画图 / 截图 / 照片…）没有独立的 .exe 文件可指，
+# 用「应用ID」写法就能既打开它、又拿到正确的图标（下面这个是画图）：
+[[custom_buttons]]
+text = '画图'
+title = 'Windows 画图'
+path = 'shell:AppsFolder\Microsoft.Paint_8wekyb3d8bbwe!App'
+args = ''
+category = '示例'
+opener = ''
+opener_args = ''
+pos = []
+
+# 打开网址的写法（把 path 换成网址即可，图标会自动抓 favicon）：
+# [[custom_buttons]]
+# text = '官网'
+# title = ''
+# path = 'https://www.bing.com'
+# args = ''
+# category = '示例'
+# opener = ''
+# opener_args = ''
+# pos = []
