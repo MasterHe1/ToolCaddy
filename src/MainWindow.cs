@@ -98,7 +98,7 @@ namespace ToolCaddy
         //（exe 的文件属性 / 关于框 / 将来做自动更新比对，都用同一个版本号）
         private static readonly string WINDOW_TITLE = "ToolCaddy v" + AppVersion();
 
-        /// <summary>程序版本（如 "1.0.0"），单一来源 = src\AssemblyInfo.cs。public：关于窗口也要用。</summary>
+        /// <summary>程序版本（如 "1.0.1"），单一来源 = src\AssemblyInfo.cs。public：关于窗口也要用。</summary>
         public static string AppVersion()
         {
             try

@@ -5,7 +5,7 @@ ToolCaddy 是一个 **Windows 桌面快捷启动器（桌面启动面板）**：
 - 一句话：给 Windows 10 / 11 用的多按钮快捷启动器，按 `Ctrl+Shift+P` 随时呼出，点击即启动。
 - English: ToolCaddy is a portable Windows 10/11 quick launcher (app launcher / desktop launcher / dock) written in C# + WPF — pin it to the screen edge, summon it with a hotkey, or click the floating ball.
 - 技术栈：C# + WPF（.NET Framework 4.8，系统自带，免安装运行库）
-- 当前版本：v1.0.0
+- 当前版本：v1.0.1
 - 作者：Master He
 - 配置文件：`ToolCaddy.toml`（TOML 格式，和 exe 放同一目录）
 - 运行平台：Windows 10 / Windows 11（x86，仅在这两个系统上实测）
@@ -30,9 +30,9 @@ ToolCaddy 是一个 **Windows 桌面快捷启动器（桌面启动面板）**：
 
 ## 下载
 
-- 推荐到 **[Releases](https://github.com/MasterHe1/ToolCaddy/releases/latest)** 下载：`ToolCaddy-1.0.0-portable.zip`（附 `SHA256.txt`）
+- 推荐到 **[Releases](https://github.com/MasterHe1/ToolCaddy/releases/latest)** 下载：`ToolCaddy-1.0.1-portable.zip`（附 `SHA256.txt`）
 - 仓库 `dist/` 目录也保留了同一份便携版：
-  - `dist/ToolCaddy-1.0.0-portable.zip` —— 解压后双击 `ToolCaddy.exe` 即可
+  - `dist/ToolCaddy-1.0.1-portable.zip` —— 解压后双击 `ToolCaddy.exe` 即可
   - `dist/SHA256.txt` —— 发行包 SHA-256 校验值
 
 首次运行 SmartScreen 可能提示「Windows 已保护你的电脑」（未购买代码签名证书），点「更多信息 → 仍要运行」即可。

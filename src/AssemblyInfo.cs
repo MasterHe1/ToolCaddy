@@ -1,7 +1,7 @@
 ﻿// ══════════════════════════════════════════════════════════════════════════
 //  程序集版本信息
 //
-//  ★ 单一版本源：窗口标题里的「v1.0.0」是从 AssemblyVersion 读出来的（MainWindow.AppVersion），
+//  ★ 单一版本源：窗口标题里的「v1.0.1」是从 AssemblyVersion 读出来的（MainWindow.AppVersion），
 //    打包脚本 pack.ps1 也从 exe 的文件属性取版本号做文件名 —— 以后发版只需要改这一个文件，
 //    exe 属性、标题、发行包名、自动更新比对全部一致。
 //  · AssemblyVersion / AssemblyFileVersion 必须是 4 段（Major.Minor.Build.Revision）。
@@ -15,5 +15,5 @@ using System.Reflection;
 [assembly: AssemblyDescription("贴边停靠 / 全局热键 / 悬浮球的多按钮快捷启动面板（便携版，个人免费）")]
 [assembly: AssemblyCompany("Master He")]
 [assembly: AssemblyCopyright("Copyright © 2026 Master He. 个人免费使用，禁止商业性盈利；商用请联系 583196090@QQ.COM 取得书面授权。")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
