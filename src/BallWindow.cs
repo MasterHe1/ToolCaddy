@@ -75,6 +75,8 @@ namespace ToolCaddy
         {
             _owner = owner;
 
+            // 任务管理器按窗口标题列出子项；不给标题会出现一条只有图标的空白项
+            Title = "ToolCaddy 悬浮球";
             WindowStyle = WindowStyle.None;
             ResizeMode = ResizeMode.NoResize;
             AllowsTransparency = true;
