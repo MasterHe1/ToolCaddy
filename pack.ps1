@@ -24,10 +24,10 @@ if (!(Test-Path $exe)) { throw "找不到编译产物：$exe" }
 
 # ── 2) 从 exe 的文件属性取版本号（单一版本源，见 AssemblyInfo.cs）──────────
 Step '[2/6] 读版本号'
-$ver4 = (Get-Item $exe).VersionInfo.FileVersion       # 形如 5.9.16.0
+$ver4 = (Get-Item $exe).VersionInfo.FileVersion       # 形如 1.0.0.0
 if ([string]::IsNullOrWhiteSpace($ver4)) { throw 'exe 没有 FileVersion，请检查 src\AssemblyInfo.cs' }
 $parts = $ver4.Split('.')
-$ver = ($parts[0..2] -join '.')                        # 短版本 5.9.16（用于文件名/目录名）
+$ver = ($parts[0..2] -join '.')                        # 短版本 1.0.0（用于文件名/目录名）
 Write-Host ("  文件版本 = {0}  ->  短版本 = {1}" -f $ver4, $ver)
 
 # ── 3) 混淆（防反编译）───────────────────────────────────────────────────
@@ -120,7 +120,7 @@ Write-Host '  OK：无本机绝对路径、无 .bak、无私人 json'
 Step '[6/6] 压缩 + 校验值'
 $zip = Join-Path $dist ('ToolCaddy-' + $ver + '-portable.zip')
 if (Test-Path $zip) { Remove-Item $zip -Force }
-# 压的是整个暂存目录 → 解压后自然多一层「ToolCaddy 5.9.16\」，不会散落一地文件
+# 压的是整个暂存目录 → 解压后自然多一层「ToolCaddy 1.0.0\」，不会散落一地文件
 Compress-Archive -Path $stage -DestinationPath $zip -CompressionLevel Optimal
 $zipFi = Get-Item $zip
 Write-Host ("  → {0}  ({1} KB)" -f $zipFi.FullName, [math]::Round($zipFi.Length / 1KB, 1))
