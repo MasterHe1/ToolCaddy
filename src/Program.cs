@@ -1,4 +1,7 @@
 ﻿using System;
+using System.IO;
+using System.Security.Cryptography;
+using System.Text;
 using System.Threading;
 using System.Windows;
 
@@ -7,8 +10,10 @@ namespace ToolCaddy
     /// <summary>入口：单实例 + 读配置 + 托盘/热键 + 主窗口。</summary>
     public static class Program
     {
-        private const string MutexName = "ToolCaddy.SingleInstance.v1";
-        private const string ShowEventName = "ToolCaddy.ShowEvent.v1";
+        // 单实例按「配置文件完整路径」区分：同一份配置只跑一个实例（再次启动会唤起已有窗口），
+        // 不同目录里的副本、或 --config 指向不同配置时，可以各自独立运行、互不干扰。
+        private static string MutexName = "ToolCaddy.SingleInstance.v1";
+        private static string ShowEventName = "ToolCaddy.ShowEvent.v1";
 
         /// <summary>
         /// ★ 单实例用的命名互斥体**必须用静态字段挂住**。
@@ -18,14 +23,39 @@ namespace ToolCaddy
         /// </summary>
         private static Mutex _single;
 
+        /// <summary>把配置路径归一化后取 SHA-1 前 16 位十六进制，作为实例名的后缀。</summary>
+        private static string PathKey(string cfgPath)
+        {
+            try
+            {
+                string full = Path.GetFullPath(cfgPath ?? "");
+                if (full.EndsWith("\\", StringComparison.Ordinal)) full = full.TrimEnd('\\');
+                full = full.ToLowerInvariant();
+                using (SHA1 sha = SHA1.Create())
+                {
+                    byte[] h = sha.ComputeHash(Encoding.UTF8.GetBytes(full));
+                    StringBuilder sb = new StringBuilder(16);
+                    for (int i = 0; i < 8; i++) sb.Append(h[i].ToString("x2"));
+                    return sb.ToString();
+                }
+            }
+            catch { return "default"; }
+        }
+
         [STAThread]
         public static void Main(string[] args)
         {
+            string cfgPath = Config.ResolvePath(args);
+
+            string key = PathKey(cfgPath);
+            MutexName = "ToolCaddy.SingleInstance.v1." + key;
+            ShowEventName = "ToolCaddy.ShowEvent.v1." + key;
+
             bool created;
             _single = new Mutex(true, MutexName, out created);
             if (!created)
             {
-                // 已有实例：把它的窗口叫出来，然后退出
+                // 同一份配置已有实例：把它的窗口叫出来，然后退出
                 try
                 {
                     EventWaitHandle ev = EventWaitHandle.OpenExisting(ShowEventName);
@@ -35,7 +65,6 @@ namespace ToolCaddy
                 return;
             }
 
-            string cfgPath = Config.ResolvePath(args);
             Config cfg = Config.Load(cfgPath);
 
             Application app = new Application();

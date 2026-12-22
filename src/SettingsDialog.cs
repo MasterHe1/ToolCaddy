@@ -11,7 +11,7 @@ namespace ToolCaddy
 {
     /// <summary>
     /// 「设置」对话框 —— 三个页签：外观 / 布局·分类 / 通用。
-    /// 字段、默认值与结果口径对齐 Python 版 SettingsDialog + AppearanceDialog。
+    /// 字段、默认值与结果口径。
     ///
     /// 本对话框只负责收集数据（点「应用」后 <see cref="Applied"/> = true），
     /// 实际落库（写 TOML / 写注册表）由 MainWindow 统一完成。
@@ -64,7 +64,7 @@ namespace ToolCaddy
             public Grid Host;
         }
 
-        // 出厂默认（对齐 polar_tool.DEFAULT_NUM_PARAMS）
+        // 出厂默认值
         private static readonly Dictionary<string, int> Defaults = MakeDefaults();
 
         /// <summary>细条指示条可选色（用户要求「只提供几种标准色」）—— 名称 / 十六进制。</summary>
@@ -187,7 +187,7 @@ namespace ToolCaddy
             pvCap.Children.Add(cap);
             p.Children.Add(Ui.Group("预览", pvCap));
 
-            // 数值组（左右两列，对齐 Python 版 columns=2）：
+            // 数值组（左右两列）：
             //   行0 = 图标大小 | 按钮宽
             //   行1 = 行间距   | 按钮高
             //   行2 = 圆角     | （空）
@@ -350,7 +350,7 @@ namespace ToolCaddy
             return def;
         }
 
-        /// <summary>画一个演示图标（渐变圆角块 + 「≡」），替代 Python 的 _demo_icon。</summary>
+        /// <summary>画一个演示图标（渐变圆角块 + 「≡」）。</summary>
         private static ImageSource DemoIcon(double size, string c1, string c2)
         {
             int px = Math.Max(8, (int)Math.Round(size));

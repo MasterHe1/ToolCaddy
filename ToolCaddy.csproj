@@ -15,6 +15,11 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <StartupObject>ToolCaddy.Program</StartupObject>
+    <!-- 版本/署名信息手写在 src\AssemblyInfo.cs，关闭 SDK 自动生成以免 CS0579 重复特性 -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <!-- 与 build.ps1 的 csc 参数保持一致：内嵌清单与程序图标 -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>toolcaddy_icon.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

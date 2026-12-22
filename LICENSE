@@ -1,0 +1,27 @@
+ToolCaddy — Source-Available License Notice
+
+Copyright (c) 2026 Master He. All rights reserved.
+
+ToolCaddy is free software for personal use only ("source-available").
+It is NOT an OSI-approved open source license. The authoritative license
+terms are the Chinese text in 授权说明.txt in this repository; if the
+summary below and the Chinese text differ, the Chinese text prevails.
+
+Summary (for convenience only):
+- You may use ToolCaddy personally for free on any number of your own computers.
+- You may share the unmodified original release package for non-commercial purposes.
+- You may use it at work as a personal productivity tool.
+- You may modify ToolCaddy.toml (your own configuration) freely.
+- Commercial use is prohibited without written permission from the author:
+  resale, rental, paid distribution, bundling with products or services, or
+  charging for support / customization / deployment based on ToolCaddy.
+- Removing or altering author attribution, version information, the About
+  window, or this license notice is prohibited.
+- Republishing modified versions under another name, icon, or author is prohibited.
+- Any unlawful use is prohibited.
+
+For commercial licensing: 583196090@QQ.COM
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.

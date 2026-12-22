@@ -9,7 +9,7 @@ namespace ToolCaddy
     ///
     /// 所有方法只动目标行：键值就地替换、缺键就地插入、按钮段按需增删/重排，
     /// 注释、空行、未知键、排版一律原样保留。写盘由 <see cref="TomlEdit"/> 原子完成。
-    /// 与 Python 版 core/config.py 的落库口径保持一致（见各方法注释）。
+    /// 落库口径见各方法注释。
     /// </summary>
     public static class ConfigWriter
     {
@@ -23,7 +23,7 @@ namespace ToolCaddy
         // ══ 基础 ════════════════════════════════════════════════════════════
         public static string SectionOf(string cat) { return "category_layout." + cat; }
 
-        /// <summary>首次写入前，把原文件备份到原生版目录（不碰 Python 目录）。</summary>
+        /// <summary>首次写入前，把原文件备份到程序目录。</summary>
         private static void Backup(string path)
         {
             if (_backedUp) return;
@@ -82,7 +82,7 @@ namespace ToolCaddy
         // ══ 每分类布局（[category_layout.X] mode/cols/hidden）════════════════
         /// <summary>
         /// 全量写入每分类布局。已有的分类就地改 mode/cols、按需增删 hidden 行；
-        /// 新增分类追加小节；本次没给出的旧分类小节整段删除（对齐 Python 的全量替换）。
+        /// 新增分类追加小节；本次没给出的旧分类小节整段删除（全量替换）。
         /// </summary>
         public static bool SaveCategoryLayouts(Config cfg, List<CatLayout> final)
         {
@@ -167,7 +167,7 @@ namespace ToolCaddy
         }
 
         // ══ 自定义按钮 ══════════════════════════════════════════════════════
-        /// <summary>追加一个按钮段（字段与顺序对齐 Python save_custom_buttons）。</summary>
+        /// <summary>追加一个按钮段（固定字段与顺序）。</summary>
         public static bool AddButton(Config cfg, CustomButton b)
         {
             List<KeyValuePair<string, string>> f = new List<KeyValuePair<string, string>>();
@@ -357,7 +357,7 @@ namespace ToolCaddy
             });
         }
 
-        /// <summary>删除分类：该分类下的按钮转到 fallback（与 Python _delete_category 一致）。</summary>
+        /// <summary>删除分类：该分类下的按钮转到 fallback。</summary>
         public static bool RemoveCategory(Config cfg, string name, string fallback)
         {
             return Apply(cfg.SourcePath, delegate(TomlEdit e)

@@ -6,7 +6,7 @@ using System.Windows.Threading;
 
 namespace ToolCaddy
 {
-    /// <summary>QQ 式侧边停靠 / 自动隐藏（复刻 Python 版 SideDock 语义）。</summary>
+    /// <summary>侧边停靠 / 自动隐藏。</summary>
     public class SideDock
     {
         public const string LEFT = "left", RIGHT = "right", TOP = "top", BOTTOM = "bottom";
@@ -228,7 +228,7 @@ namespace ToolCaddy
 
         private void OnSettle()
         {
-            // ★ DispatcherTimer 默认是"重复"的，而 Python 版 _settle 是 setSingleShot(True)：
+            // ★ DispatcherTimer 默认是"重复"的，需设为单次触发（等价 setSingleShot(True)）：
             //   必须一进来就 Stop，否则 TrySnap 每 220ms 跑一次、每次都 _hide.Stop()，
             //   700ms 的收起定时器永远到不了点 → "贴边永不收起"。
             _settle.Stop();

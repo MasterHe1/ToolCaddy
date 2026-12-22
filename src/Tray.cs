@@ -6,7 +6,7 @@ using Microsoft.Win32;
 
 namespace ToolCaddy
 {
-    /// <summary>开机自启（HKCU Run）。值名固定 ToolCaddy —— 绝不碰 Python 版的 PolarTool。</summary>
+    /// <summary>开机自启（HKCU Run）。值名固定 ToolCaddy，不触碰其他程序的启动项。</summary>
     public static class Autostart
     {
         private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";

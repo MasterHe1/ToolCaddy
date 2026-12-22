@@ -7,7 +7,7 @@ namespace ToolCaddy
 {
     /// <summary>
     /// Windows 外壳虚拟项（「此电脑」「回收站」「控制面板」「开始菜单里的应用」）的解析。
-    /// 与 Python 版 polar_tool.py 的 _shellidlist_items / _pidl_to_target / _shell_display_name 一一对应。
+    /// Shell 项目列表读取 / PIDL 解析 / 显示名获取。
     ///
     /// ★ 为什么需要：这类项**没有文件系统路径**，拖进来时外壳给的是
     ///   「Shell IDList Array」（CFSTR_SHELLIDLIST，内部是 CIDA 结构）而不是 CF_HDROP，

@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 
 namespace ToolCaddy
 {
-    /// <summary>复刻 Python 版 _launch_program 的启动语义（不阻塞界面）。</summary>
+    /// <summary>启动语义（不阻塞界面）。</summary>
     public static class Launch
     {
         private static readonly Regex WebScheme = new Regex(@"^(https?|ftp|ftps|file|mailto):", RegexOptions.IgnoreCase);

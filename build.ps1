@@ -44,7 +44,7 @@ if (Test-Path $ico) {
     Write-Host ("  WARN: toolcaddy_icon.ico not found -> exe will have no icon")
 }
 
-# 应用清单：PerMonitorV2 DPI 感知 + asInvoker（不要管理员）+ 支持的 OS（上线方案 P0-2.4）
+# 应用清单：PerMonitorV2 DPI 感知 + asInvoker（不要管理员）+ 支持的 OS
 $mf = Join-Path $root 'app.manifest'
 if (Test-Path $mf) {
     $cscArgs += ('/win32manifest:' + $mf)
@@ -53,7 +53,7 @@ if (Test-Path $mf) {
     Write-Host ("  WARN: app.manifest not found -> 运行时按系统 DPI 虚拟化（高分屏会发虚）")
 }
 
-# 内置默认配置：首次运行释放到 exe 同目录（上线方案 P0-2.1）
+# 内置默认配置：首次运行释放到 exe 同目录
 # 资源逻辑名固定为 default.toml，Config.DefaultToml() 按这个名字取。
 $defToml = Join-Path $src 'default.toml'
 if (Test-Path $defToml) {

@@ -11,9 +11,9 @@ using System.Windows.Media;
 namespace ToolCaddy
 {
     /// <summary>
-    /// 「添加 / 编辑按钮」对话框 —— 字段与校验对齐 Python 版 AddButtonDialog。
+    /// 「添加 / 编辑按钮」对话框 —— 字段与校验规则。
     ///
-    /// 校验口径（与 polar_tool.py L2364-2395 一致）：
+    /// 校验口径：
     ///   · 按钮名称必填；目标必填且（非网址 / 非网络路径 / 非 shell 项 / 非纯文件名时）必须存在；
     ///   · 选「指定程序打开」时，指定程序也必须存在。
     /// 落库由调用方走 ConfigWriter.AddButton，对话框只负责产出 CustomButton。
@@ -65,7 +65,7 @@ namespace ToolCaddy
             Ui.WhiteWindow(this, 560);
             // ★ 必须给死宽度：只设 SizeToContent=Height 时 WPF 会以"无限宽"去测量提示标签
             //   （TextWrapping.Wrap 在宽度未定时不换行），窗口于是被撑到提示文字一整行的宽
-            //   ≈ 满屏。Python 版靠 setMinimumWidth(520) 约束，这里显式给 600。
+            //   ≈ 满屏。这里显式约束宽度为 600。
             Width = 600;
             ResizeMode = ResizeMode.NoResize;
             Build(category);
@@ -258,7 +258,7 @@ namespace ToolCaddy
         /// <summary>「新建…」：在对话框里直接建一个分类（加进下拉列表并选中）。</summary>
         private void OnNewCategory()
         {
-            string name = Prompt.Text(this, "新建分类", "分类名称（如：Dims工具 / 软件 / 文件）：", "");
+            string name = Prompt.Text(this, "新建分类", "分类名称（如：工具 / 软件 / 文件）：", "");
             if (name == null) return;
             name = name.Trim();
             if (name.Length == 0) return;
@@ -484,7 +484,7 @@ namespace ToolCaddy
                 try { title = FetchTitle(url, out why); }
                 catch (Exception ex) { title = null; why = ex.Message; }
                 bool gotIcon = false;
-                try { gotIcon = IconCache.FetchUrlFaviconBlocking(url); }   // 与 Python 版一致：一次拿标题+图标
+                try { gotIcon = IconCache.FetchUrlFaviconBlocking(url); }   // 一次请求同时拿标题和图标
                 catch { }
                 Dispatcher.BeginInvoke(new Action(delegate
                 {

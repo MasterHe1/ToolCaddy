@@ -15,7 +15,7 @@ namespace ToolCaddy
 {
     /// <summary>
     /// 主窗口：横向分类标签栏 + 图标网格 / 列表 + 底部工具栏（搜索/管理/日志）。
-    /// 外观严格对齐 PyQt5 版 polar_tool.py（见其全局 QSS 与 _GridButton / _ListRow）。
+    /// 统一界面外观规范（网格按钮 / 列表行）。
     /// </summary>
     public class MainWindow : Window
     {
@@ -86,16 +86,16 @@ namespace ToolCaddy
         private string _hotkeySpec = Hotkeys.Default;
         private string _hotkeyPretty = "Ctrl+Shift+P";
 
-        // 颜色常量（与 polar_tool.py 的 QSS 一致）
+        // 统一颜色常量
         private const string COL_TAB_BORDER = "#e2e8f0";
         private const string COL_GRID_FG = "#334155";
         private const string COL_MANAGE_FG = "#475569";
         private const string COL_LOG_FG = "#64748b";
         private const string COL_LIST_TITLE = "#1e293b";
         private const string COL_LIST_SUB = "#94a3b8";
-        // 与 Python 版 WINDOW_TITLE（core/appinfo.py 的 APP_NAME + APP_VERSION）保持一致
+        // 窗口标题 = 程序名 + 版本
         // 窗口标题：版本号从 AssemblyInfo.cs 的 AssemblyVersion 读 → 单一版本源
-        //（上线方案 P0-2.3：exe 的文件属性 / 关于框 / 以后做自动更新比对，都用同一个号）
+        //（exe 的文件属性 / 关于框 / 将来做自动更新比对，都用同一个版本号）
         private static readonly string WINDOW_TITLE = "ToolCaddy v" + AppVersion();
 
         /// <summary>程序版本（如 "1.0.0"），单一来源 = src\AssemblyInfo.cs。public：关于窗口也要用。</summary>
@@ -156,7 +156,7 @@ namespace ToolCaddy
             ShowInTaskbar = false;
 
             // 窗口 / 任务栏图标：读 build.ps1 用 /resource:toolcaddy_icon.ico 打进 exe 的嵌入资源。
-            // （不设 Window.Icon 时 WPF 标题栏只显示系统默认图标，与 Python 版不一致）
+            // （不设 Window.Icon 时 WPF 标题栏只显示系统默认图标，需显式设置）
             try
             {
                 System.Windows.Resources.StreamResourceInfo sri =
@@ -187,8 +187,8 @@ namespace ToolCaddy
             }
             else
             {
-                // 配置里的 window_size 是 Python 版的**客户区**尺寸；WPF 的 Width/Height
-                // 含非客户区 → 补上窗口边框，使客户区大小与 Python 版一致。
+                // 配置里的 window_size 是 **客户区**尺寸；WPF 的 Width/Height
+                // 含非客户区 → 补上窗口边框，使客户区尺寸与配置一致。
                 Width = _cfg.WindowW; Height = _cfg.WindowH;
                 try
                 {
@@ -204,7 +204,7 @@ namespace ToolCaddy
 
             BuildUi();
 
-            // 拖入 / Ctrl+V 快速建按钮（对齐 Python 版 dropEvent / _paste_to_add）
+            // 拖入 / Ctrl+V 快速建按钮
             AllowDrop = true;
             DragOver += OnWindowDragOver;
             Drop += OnWindowDrop;
@@ -576,7 +576,7 @@ namespace ToolCaddy
             catch { }
         }
 
-        // ── 拖入 / Ctrl+V 快速建按钮（对齐 Python 版 dropEvent / _paste_to_add）──
+        // ── 拖入 / Ctrl+V 快速建按钮 ──
         //   ① 拖文件 / 文件夹 / 程序 / 网址进窗口即建按钮；落在分类标签上就加到那个分类
         //   ② 单个目标 → 弹「添加按钮」对话框（名称/标题/目标预填好，可再改）
         //   ③ 多个目标 → 按默认值一次建好（同路径重复的跳过并提示）
@@ -674,7 +674,7 @@ namespace ToolCaddy
 
         /// <summary>
         /// 从拖放数据里解析出「按钮目标」列表。
-        /// 逐层处理（与 Python 版 resolve_drop_items 一致）：
+        /// 逐层处理：
         ///   ① CF_HDROP（真文件 / 文件夹）② 外壳 IDList（此电脑 / 回收站 / 开始菜单应用）
         ///   ③ 纯文本（外壳名先解析成路径，网址原样）
         /// </summary>
@@ -837,7 +837,7 @@ namespace ToolCaddy
             }
         }
 
-        /// <summary>目标 → 按钮名（网址取域名）。对齐 Python 版 _base_name_of。</summary>
+        /// <summary>目标 → 按钮名（网址取域名）。</summary>
         internal static string BaseNameOf(string path)
         {
             string s = (path ?? "").Trim();
@@ -1549,7 +1549,7 @@ namespace ToolCaddy
 
         /// <summary>
         /// 本地已存在的文件 / 文件夹 → 规范化路径；网址 / 外壳虚拟项 / 不存在 → null。
-        /// ★ 对齐 Python 版 _local_existing_path，原实现有两个坑（用户报「打开文件位置使用不了」）：
+        /// ★ 定位已有路径时有两个坑（曾出现「打开文件位置使用不了」）：
         ///   · **网络共享（UNC）不能做本地预检**：File.Exists 在不可达共享上会卡十几秒，
         ///     而右键菜单是**构建时**就要判启用/置灰的 → 会把菜单弹出整个卡住。
         ///     直接放行、交给 explorer 去试（错不了）；
@@ -1927,7 +1927,7 @@ namespace ToolCaddy
             return b;
         }
 
-        /// <summary>日志框右键菜单：复制 / 全选 / 清空（白底深字，对齐 Python 版）。</summary>
+        /// <summary>日志框右键菜单：复制 / 全选 / 清空（白底深字）。</summary>
         private ContextMenu BuildLogMenu()
         {
             ContextMenu menu = NewMenu();
@@ -1955,7 +1955,7 @@ namespace ToolCaddy
         private void ToggleLog()
         {
             ApplyLogVisible(!_logOpen);
-            ConfigWriter.SaveGeneral(_cfg, _logOpen, null);   // 对齐 Python _toggle_log：记住开合状态
+            ConfigWriter.SaveGeneral(_cfg, _logOpen, null);   // 记住日志开合状态
         }
 
         /// <summary>只切换显示，不写配置（启动时按配置恢复用）。</summary>
@@ -1992,7 +1992,7 @@ namespace ToolCaddy
             p.Margin = new Thickness(0);
             p.Foreground = LogColor(color);
             _logDoc.Blocks.Add(p);
-            // 最多保留 1000 行（对齐 Python 的 setMaximumBlockCount(1000)）
+            // 最多保留 1000 行
             while (_logDoc.Blocks.Count > 1000)
                 _logDoc.Blocks.Remove(_logDoc.Blocks.FirstBlock);
             _logText.ScrollToEnd();
@@ -2118,7 +2118,7 @@ namespace ToolCaddy
 
         /// <summary>
         /// 当前分类一个按钮都没有时，给一条引导语。
-        /// ★ 上线方案 P0-2.1：新人首次打开（或新建了空分类）时界面是全空的，
+        /// ★ 首次打开（或新建了空分类）时界面是全空的，
         ///   只说「工具就绪」等于让人对着白板发呆 —— 直接把下一步写出来。
         /// </summary>
         private void EnsureEmptyHint()
@@ -2183,8 +2183,8 @@ namespace ToolCaddy
             _gridRowGap = _cfg.App.RowGap > 0 ? _cfg.App.RowGap : 1;
             _curCells = cells;
             _curOrder = ordered;
-            // ★ 命中 / 落点用的格子要分两套（复刻 Python）：
-            //   · Python 的 `cell_at` 在**分类视图**里返回的是「紧凑虚拟格」i/ncols,i%ncols，
+            // ★ 命中 / 落点用的格子要分两套：
+            //   · `cell_at` 在**分类视图**里返回的是「紧凑虚拟格」i/ncols,i%ncols，
             //     而 `move_button` 里 `idx = dst_cell[0]*ncols + dst_cell[1]` 正是拿这个紧凑
             //     序号当插入位次（写回配置用的却是 `_layout_cells` 的**全局格**）。
             //   · 若命中格也用全局格，分类视图里落点算出的 idx 会超出本分类按钮数、被夹到
@@ -2646,7 +2646,7 @@ namespace ToolCaddy
             LayoutButtons();
             if (_cfg.LogVisible) ApplyLogVisible(true);      // 配置里 log_visible=true 时启动即展开
             AppendLog("工具就绪。", "black");
-            // 对齐 Python 版 GlobalHotkey 的语义：热键被别的程序抢先注册时静默降级，但要提示
+            // 全局热键：被别的程序抢先注册时静默降级，但要提示
             if (_hotkeyOk)
                 AppendLog("全局热键就绪：" + _hotkeyPretty + " 呼出 / 隐藏窗口", "green");
             else
@@ -3141,7 +3141,7 @@ namespace ToolCaddy
             Application.Current.Shutdown();
         }
 
-        /// <summary>托盘「打开配置文件夹」：打开当前配置文件所在目录（对齐 Python 的 os.startfile(cfgmod.app_dir())）。</summary>
+        /// <summary>托盘「打开配置文件夹」：打开当前配置文件所在目录。</summary>
         public void OpenConfigFolder()
         {
             try

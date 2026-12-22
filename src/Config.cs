@@ -67,7 +67,7 @@ namespace ToolCaddy
         public string Display { get { return string.IsNullOrEmpty(Title) ? Text : Title; } }
     }
 
-    /// <summary>读写**原生版自己的** ToolCaddy.toml（程序同目录，与 Python 版那份彻底分开）。</summary>
+    /// <summary>读写 ToolCaddy.toml（程序同目录）。</summary>
     public class Config
     {
         public string SourcePath = "";
@@ -80,7 +80,7 @@ namespace ToolCaddy
         public bool CloseToTray = true;
         public bool LogVisible = false;
         public string FileDialog = "native";
-        // 全局热键（顶层 hotkey 键，形如 'ctrl+shift+p'）；缺省与 Python 版 HOTKEY_SPEC 一致
+        // 全局热键（顶层 hotkey 键，形如 'ctrl+shift+p'）；缺省使用默认热键规则
         public string Hotkey = Hotkeys.Default;
         public int WindowW = 641;
         public int WindowH = 399;
@@ -111,7 +111,7 @@ namespace ToolCaddy
                         return a.Substring("--config=".Length).Trim('"');
                 }
             }
-            // ② 始终用 exe 同目录的 ToolCaddy.toml（与 Python 版那份彻底分开，绝不共用）
+            // ② 始终用 exe 同目录的 ToolCaddy.toml（各程序目录彼此独立，绝不共用）
             string exeDir = ExeDir();
             string local = Path.Combine(exeDir, "ToolCaddy.toml");
             if (!File.Exists(local)) SeedLocalConfig(local, exeDir);
@@ -120,8 +120,8 @@ namespace ToolCaddy
         }
 
         // 首次运行：把**内置**的干净默认配置释放到 exe 同目录，只此一次。
-        // ★ 旧实现从本机 Python 版的绝对路径拷种子配置 —— 换台电脑必然找不到，
-        //   用户拿到的是一份「一个按钮都没有」的白板（上线方案 P0-2.1）。
+        // ★ 早期实现从固定绝对路径拷种子配置 —— 换台电脑必然找不到，
+        //   用户拿到的是一份「一个按钮都没有」的白板。
         //   现在默认配置作为托管资源（build.ps1 的 /resource:src\default.toml,default.toml）
         //   编进 exe，任何机器上都能原样释放。
         private const string DefaultTomlRes = "default.toml";
@@ -153,7 +153,7 @@ namespace ToolCaddy
 
         /// <summary>
         /// 网址 favicon 缓存目录（icon_cache）：首次运行建个空目录就够了。
-        /// ★ 旧实现从 Python 版目录整棵拷缓存 —— 同样是本机绝对路径，别人电脑上拷不到；
+        /// ★ 早期实现从固定目录整棵拷缓存 —— 同样是本机绝对路径，别人电脑上拷不到；
         ///   现在不依赖任何外部目录，缺的图标运行期会自己重新抓。
         /// </summary>
         private static void EnsureIconCache(string exeDir)
@@ -190,7 +190,7 @@ namespace ToolCaddy
 
         private void ParseAll()
         {
-            // window_size = '641x399'
+            // window_size = '520x398'
             string ws = Str(Root, "window_size", "");
             if (!string.IsNullOrEmpty(ws))
             {
@@ -258,7 +258,7 @@ namespace ToolCaddy
                     CatLayout lay = new CatLayout();
                     lay.Name = kv.Key;
                     lay.Mode = Str(d, "mode", "grid").ToLowerInvariant();
-                    // ★ 对齐 Python _norm_entry（polar_tool.py L7416-7429）：list 模式缺 cols → 1
+                    // ★ list 模式缺 cols → 1
                     //   （用户要求「列表就是 1 列」），grid 模式缺 cols → 全局 grid_cols；并夹到 [1,16]。
                     lay.Cols = Int(d, "cols", 0);
                     if (lay.Cols < 1) lay.Cols = (lay.Mode == "list") ? 1 : App.GridCols;
@@ -466,7 +466,7 @@ namespace ToolCaddy
     }
 
     /// <summary>
-    /// 全局热键 spec 的解析 / 格式化（与 Python 版 polar_tool.parse_hotkey 同口径）。
+    /// 全局热键 spec 的解析 / 格式化。
     /// spec 形如 <c>ctrl+shift+p</c>：修饰键 ctrl/shift/alt/win + 一个主键
     /// （字母 / 数字 / F1~F24 / space / tab / 方向键 / 常用符号）。
     /// 必须至少带一个修饰键 —— 否则会抢掉普通按键输入。

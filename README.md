@@ -3,6 +3,7 @@
 ToolCaddy 是一个 **Windows 桌面快捷启动器（桌面启动面板）**：贴边停靠 · 全局热键 · 悬浮球 · 多分类图标网格，一个 exe 管起你常用的全部工具。用 C# + WPF 编写，便携免安装，适合把常用程序、各类工程软件与办公软件、文件夹和网址收进一个随手可呼出的快捷启动面板。
 
 - 一句话：给 Windows 10 / 11 用的多按钮快捷启动器，按 `Ctrl+Shift+P` 随时呼出，点击即启动。
+- English: ToolCaddy is a portable Windows 10/11 quick launcher (app launcher / desktop launcher / dock) written in C# + WPF — pin it to the screen edge, summon it with a hotkey, or click the floating ball.
 - 技术栈：C# + WPF（.NET Framework 4.8，系统自带，免安装运行库）
 - 当前版本：v1.0.0
 - 作者：Master He
@@ -117,7 +118,7 @@ category = '示例'
 
 ## 授权
 
-详见 [`授权说明.txt`](授权说明.txt)。摘要：
+详见 [`授权说明.txt`](授权说明.txt)（英文摘要：[`LICENSE`](LICENSE)）。摘要：
 
 - ✅ 个人免费使用、复制到自己的多台电脑；
 - ✅ 在不收费、不盈利的前提下转发完整原始发行包；

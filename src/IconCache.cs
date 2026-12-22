@@ -90,12 +90,12 @@ namespace ToolCaddy
 
         public static ImageSource Extract(string path)
         {
-            // 网址 → 读 Python 版磁盘上的 favicon 缓存（不联网）；没有就返回 null（不画空洞）
+            // 网址 → 读磁盘上的 favicon 缓存（不联网）；没有就返回 null（不画空洞）
             if (Launch.IsUrl(path)) return UrlFavicon(path);
 
             // ★ 外壳虚拟项（此电脑 / 回收站 / 控制面板 / 开始菜单应用）：
             //   它没有文件系统路径，下面按路径查图标的分支全会失败 → 必须走 PIDL 那条链。
-            //   与 Python 版 core/icons.py 的 _shell_item_icon 同款（用户报「拖进来的
+            //   通过系统 Shell 提取图标（用户反馈「拖进来的
             //   此电脑没图标」就是这里）。
             if (Launch.IsShellItem(path)) return ShellItemIcon(path);
 
@@ -110,7 +110,7 @@ namespace ToolCaddy
             bool net = Launch.IsNetPath(path) || Launch.IsNetPath(target);
 
             // 网络路径：绝不触网 —— 判定「文件夹 / 文件」后按属性取图标
-            // ★ 复刻 Python core/icons.py L6249-6279：UNC 不能做 isdir/isfile（不可达共享会卡十几秒），
+            // ★ UNC 路径不能直接做 isdir/isfile 判断（不可达共享会卡十几秒），
             //   用「末尾有没有扩展名」启发式先给图标：没扩展名 → 文件夹图标（用户报「共享的文件夹没图标」
             //   正是因为旧实现一律按 FILE_ATTRIBUTE_NORMAL 取了通用白纸图标）；
             //   有扩展名 → 按扩展名取系统关联图标（SHGFI_USEFILEATTRIBUTES，一个网络包都不发）。
@@ -135,7 +135,7 @@ namespace ToolCaddy
             {
                 // ★ 直接从文件资源里抽**大图**（PrivateExtractIcons 256/48…）——
                 //   只用 ExtractAssociatedIcon 拿到的是 32px，按钮按 50px 显示时被硬放大
-                //   → 用户报「Py 版图标很清晰、新版不清晰」。与 Python 版 _exe_icon_direct 同款。
+                //   → 因此直接读取 exe 图标资源。
                 ImageSource hi = HighResFileIcon(target);
                 if (hi != null) return hi;
                 try
@@ -208,7 +208,7 @@ namespace ToolCaddy
             return ShellIconByAttr(path, attrs);
         }
 
-        /// <summary>路径末尾的名字（纯字符串，末尾是分隔符 → ""）。等价 Python file_name_of。</summary>
+        /// <summary>路径末尾的名字（纯字符串，末尾是分隔符 → ""）。</summary>
         private static string LastSegment(string p)
         {
             string s = (p ?? "").Trim().Replace('/', '\\');
@@ -221,7 +221,7 @@ namespace ToolCaddy
         private static bool _folderTried;
 
         /// <summary>
-        /// 通用「文件夹」图标（**纯本地**，零网络访问）。等价 Python icons.generic_folder_icon：
+        /// 通用「文件夹」图标（**纯本地**，零网络访问）：
         /// 拿本机一定存在的目录去问系统要当前主题的文件夹图标；本机都取不到时再用
         /// SHGFI_USEFILEATTRIBUTES + FILE_ATTRIBUTE_DIRECTORY 让外壳按「目录」给图标。
         /// </summary>
@@ -266,8 +266,7 @@ namespace ToolCaddy
         // ══ 高清图标：PrivateExtractIcons / 系统图像列表 JUMBO ═══════════════════
         //
         // 【为什么】只用 SHGetFileInfo(SHGFI_LARGEICON) / ExtractAssociatedIcon 拿到的是
-        //   32×32，按钮按 icon_size=50 显示时被硬放大 → 用户报「Py 版图标很清晰，新版不清晰」。
-        //   Python 版走 priv_extract(256) + 系统图像列表 JUMBO(256)，所以清晰。
+        //   32×32，按钮按 icon_size=50 显示时被硬放大 → 因此改用下面两路方式取 256px 图标：
 
         /// <summary>直接从文件资源抽**最大可用**图标（256 → 48 → 32）。失败返回 null。</summary>
         private static ImageSource HighResFileIcon(string file)
@@ -403,7 +402,7 @@ namespace ToolCaddy
             return null;
         }
 
-        // ── 网址 favicon：读 Python 版写在磁盘上的缓存，不联网 ────────────────
+        // ── 网址 favicon：读磁盘上的缓存，不联网 ────────────────
         private static string _configDir;
 
         /// <summary>启动时告知 TOML 所在目录，用于定位同级的 icon_cache。</summary>
@@ -438,7 +437,7 @@ namespace ToolCaddy
 
         /// <summary>
         /// 网址 → 缓存文件名前缀：md5(netloc.lower() + path) 的小写十六进制前 24 位
-        /// （与 Python 版 urlsplit 语义一致：netloc 含端口/用户信息，path 不含 ?query 与 #fragment）。
+        /// （标准 URL 解析语义：netloc 含端口/用户信息，path 不含 ?query 与 #fragment）。
         /// </summary>
         public static string UrlCacheKey(string url)
         {
@@ -531,7 +530,7 @@ namespace ToolCaddy
 
         /// <summary>
         /// ★ 网址 favicon **异步抓取**（新按钮还没有缓存时用）。后台线程按
-        /// Python 版三级策略（HTML &lt;link&gt; → /favicon.ico → Google S2）下载并
+        /// 三级回退策略（HTML &lt;link&gt; → /favicon.ico → Google S2）下载并
         /// 落盘到 icon_cache；完成后把磁盘上的新图片冻结成 ImageSource，
         /// 用 <paramref name="sync"/> 回调回主线程。调用的返回 ImageSource（可能是
         /// 稍后才会非 null 的占位）。失败静默（调用方维持原文字色块）。
@@ -546,7 +545,7 @@ namespace ToolCaddy
 
         /// <summary>
         /// **阻塞**抓取网址 favicon 并落缓存（必须在后台线程调用）。返回是否成功抓到。
-        /// 供「添加按钮」对话框的「抓取」用 —— 与 Python 版 fetch_url_meta 一样一次拿标题+图标。
+        /// 供「添加按钮」对话框的「抓取」用 —— 一次请求同时拿标题和图标。
         /// </summary>
         public static bool FetchUrlFaviconBlocking(string url)
         {
@@ -629,7 +628,7 @@ namespace ToolCaddy
             list.Add(s);
         }
 
-        /// <summary>相对地址 → 绝对地址（URL 语义与 Python 的 urljoin 一致）。</summary>
+        /// <summary>相对地址 → 绝对地址（标准 URL 拼接语义）。</summary>
         private static string JoinUrl(string baseUrl, string rel)
         {
             try { return new Uri(new Uri(baseUrl), rel).ToString(); }
@@ -913,7 +912,7 @@ namespace ToolCaddy
         /// ⚠ 导出名是 **user32.dll** 的 `PrivateExtractIconsW`（不是 shell32.dll 的
         ///   `PrivateExtractIcons`）——写成后者会抛 EntryPointNotFoundException，
         ///   被 catch 吞掉后静默回退 32px，用户看到的就是「图标一直不清晰」。
-        ///   （Python 版 core/icons.py 也是从 user32 取的 `PrivateExtractIconsW`。）</summary>
+        ///   （图标从 user32 的 `PrivateExtractIconsW` 提取。）</summary>
         [DllImport("user32.dll", CharSet = CharSet.Unicode, ExactSpelling = true, EntryPoint = "PrivateExtractIconsW")]
         private static extern uint PrivateExtractIcons(
             string lpszFile, int nIconIndex, int cxIcon, int cyIcon,
