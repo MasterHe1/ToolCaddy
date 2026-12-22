@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
-  <assemblyIdentity type="win32" name="ToolCaddy" version="1.0.0.0" />
+  <assemblyIdentity type="win32" name="ToolCaddy" version="1.0.1.0" />
 
   <!-- 不需要管理员：普通权限运行。以管理员运行会另起单实例 / 让 HKCU 自启失效 -->
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
