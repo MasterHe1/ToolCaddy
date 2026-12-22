@@ -79,7 +79,7 @@ namespace ToolCaddy
             ResizeMode = ResizeMode.NoResize;
             AllowsTransparency = true;
             // ★ 球**永远不要抢焦点**：面板自动收起时球又 Show() 一次，若按默认 ShowActivated=true
-            //   它会把前台从用户正在用的程序（PC-DMIS、Excel…）抢过来 —— 桌面小工具不该干这事。
+            //   它会把前台从用户正在用的程序（Excel、浏览器…）抢过来 —— 桌面小工具不该干这事。
             //   球不需要键盘焦点（拖动 / 右键菜单 / 单击都由鼠标消息驱动）。
             ShowActivated = false;
             // ★ 背景留 null（不是 Transparent）→ 只有圆球本身可点，四个角的透明区域鼠标穿透，

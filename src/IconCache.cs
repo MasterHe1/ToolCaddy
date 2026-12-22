@@ -423,12 +423,12 @@ namespace ToolCaddy
                 }
                 catch { }
             }
-            // ② %APPDATA%\PC-DMIS ToolCaddy\icon_cache
+            // ② %APPDATA%\ToolCaddy\icon_cache
             try
             {
                 string p = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                    "PC-DMIS ToolCaddy", "icon_cache");
+                    "ToolCaddy", "icon_cache");
                 if (!Directory.Exists(p)) Directory.CreateDirectory(p);
                 return p;
             }
